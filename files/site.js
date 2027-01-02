@@ -4,4 +4,4 @@ const at=()=>Math.round(t.scrollLeft/t.clientWidth),go=d=>t.scrollTo({left:(at()
 t.addEventListener('scroll',()=>{const k=at();dots.forEach((x,i)=>x.classList.toggle('on',i===k));prev.hidden=!k;next.hidden=k===dots.length-1},{passive:true});
 t.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}});
 prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1))}
-for(const m of document.querySelectorAll('.more'))m.addEventListener('click',()=>{const open=!m.previousElementSibling.classList.toggle('short');m.textContent=open?'less':'more';m.setAttribute('aria-expanded',open)})}
+document.querySelector('.every button')?.addEventListener('click',e=>{document.querySelectorAll('.old').forEach(x=>x.hidden=false);e.target.parentElement.remove()})}
